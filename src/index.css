@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-cream: #F6EFDD;
+    --card-surface: #FBF7EE;
+    --text-ink: #211D17;
+    --text-warmgrey: #6E655C;
+    --accent-honey: #E3A857;
+    --accent-clay: #8A5A34;
+  }
+
+  html {
+    background-color: #F6EFDD;
+    color: #211D17;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F6EFDD;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  code, pre, .font-mono-code {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F6EFDD;
+}
+::-webkit-scrollbar-thumb {
+  background: #8A5A34;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E3A857;
+}
+
+/* Custom Utilities */
+.glass-panel {
+  background: rgba(251, 247, 238, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(33, 29, 23, 0.08);
+}
+
+.glass-panel-dark {
+  background: rgba(33, 29, 23, 0.04);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(33, 29, 23, 0.1);
+}
+
+.text-stroke-drawn {
+  -webkit-text-stroke: 1.5px #211D17;
+  color: transparent;
+  transition: color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-stroke-drawn.filled {
+  color: #211D17;
+}
+
+/* Glare Hover Effect Utility */
+.glare-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glare-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 45%,
+    rgba(227, 168, 87, 0.25) 50%,
+    transparent 55%
+  );
+  transform: translate(-100%, -100%) rotate(25deg);
+  transition: transform 0.75s ease-out;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.glare-card:hover::before {
+  transform: translate(100%, 100%) rotate(25deg);
+}
+
+/* Glow Cursor Canvas */
+#glow-cursor-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* SVG Stroke draw keyframe */
+@keyframes strokeDraw {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-stroke {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: strokeDraw 2.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
